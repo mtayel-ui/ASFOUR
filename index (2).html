@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASFOUR | Mining &amp; Refractories</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root{
+  --navy:#211D53;
+  --navy-2:#302a78;
+  --orange:#E85A2B;
+  --orange-2:#FF7A3D;
+  --gold:#D6A03C;
+  --ink:#191A22;
+  --slate:#454A5A;
+  --paper:#F6F4EF;
+  --paper-2:#EFEBE2;
+  --white:#FFFFFF;
+  --line:rgba(33,29,83,0.10);
+  --shadow:0 20px 50px -20px rgba(33,29,83,0.35);
+  --ff-display:'Manrope', sans-serif;
+  --ff-body:'Inter', sans-serif;
+  --ff-util:'Space Grotesk', monospace;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--ff-body);
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none;}
+section{position:relative;}
+.container{max-width:1260px; margin:0 auto; padding:0 32px;}
+
+::selection{background:var(--orange); color:#fff;}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible{outline:2px solid var(--orange); outline-offset:3px; border-radius:4px;}
+
+/* ---------- SVG ICON SPRITE ---------- */
+.sprite{display:none;}
+
+.icon{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0;}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1; transform:translateY(0);}
+.reveal-scale{opacity:0; transform:scale(.94); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal-scale.in{opacity:1; transform:scale(1);}
+.stagger .reveal:nth-child(1){transition-delay:.05s;}
+.stagger .reveal:nth-child(2){transition-delay:.15s;}
+.stagger .reveal:nth-child(3){transition-delay:.25s;}
+.stagger .reveal:nth-child(4){transition-delay:.35s;}
+.stagger .reveal:nth-child(5){transition-delay:.45s;}
+.stagger .reveal:nth-child(6){transition-delay:.55s;}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal, .reveal-scale{opacity:1 !important; transform:none !important; transition:none !important;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;}
+}
+
+/* ================= NAVIGATION ================= */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:18px 0;
+  background:rgba(246,244,239,0.0);
+  transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+}
+.nav.scrolled{
+  background:rgba(255,255,255,0.86);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  padding:10px 0;
+  box-shadow:0 8px 30px -12px rgba(33,29,83,0.18);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; gap:24px;}
+.brand{display:flex; align-items:center; gap:12px;}
+.brand img{
+  height:62px; width:auto; transition:filter .35s ease, transform .35s ease;
+  filter:drop-shadow(0 2px 6px rgba(33,29,83,0.15));
+}
+.nav.scrolled .brand img{height:50px;}
+.brand:hover img{filter:drop-shadow(0 0 18px rgba(232,90,43,0.55)) drop-shadow(0 2px 6px rgba(33,29,83,0.15)); transform:translateY(-1px);}
+
+.menu{display:flex; align-items:center; gap:4px;}
+.menu>li{position:relative;}
+.menu>li>a, .menu>li>button.nav-link{
+  display:flex; align-items:center; gap:6px;
+  font-family:var(--ff-display); font-weight:700; font-size:14.5px;
+  letter-spacing:.02em;
+  color:var(--navy); padding:12px 16px; border-radius:10px;
+  transition:color .25s ease, background .25s ease;
+}
+.menu>li>a:hover, .menu>li>button.nav-link:hover, .menu>li.open>button.nav-link{
+  color:var(--orange); background:rgba(232,90,43,0.08);
+}
+.caret{width:10px; height:10px; transition:transform .3s ease;}
+.menu>li.open .caret{transform:rotate(180deg);}
+
+.nav-cta{
+  font-family:var(--ff-display); font-weight:800; font-size:13.5px; letter-spacing:.03em;
+  color:#fff; padding:12px 24px; border-radius:100px;
+  background:linear-gradient(135deg, var(--orange), var(--orange-2));
+  box-shadow:0 10px 24px -8px rgba(232,90,43,0.55);
+  transition:transform .3s cubic-bezier(.2,.8,.3,1.2), box-shadow .3s ease, filter .3s ease;
+  white-space:nowrap;
+}
+.nav-cta:hover{transform:translateY(-2px) scale(1.03); box-shadow:0 16px 30px -8px rgba(232,90,43,0.65); filter:brightness(1.05);}
+
+.burger{display:none; width:26px; height:20px; position:relative; z-index:1200;}
+.burger span{position:absolute; left:0; width:100%; height:2.4px; background:var(--navy); border-radius:2px; transition:all .3s ease;}
+.burger span:nth-child(1){top:0;}
+.burger span:nth-child(2){top:9px;}
+.burger span:nth-child(3){top:18px;}
+.burger.active span:nth-child(1){transform:translateY(9px) rotate(45deg);}
+.burger.active span:nth-child(2){opacity:0;}
+.burger.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg);}
+
+/* Mega menu */
+.mega{
+  position:absolute; top:calc(100% + 14px); left:50%; transform:translateX(-50%) translateY(8px);
+  width:560px; padding:26px;
+  background:rgba(255,255,255,0.82);
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,0.6);
+  border-radius:20px;
+  box-shadow:0 30px 60px -20px rgba(33,29,83,0.35);
+  display:grid; grid-template-columns:1fr 1fr; gap:8px;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .3s cubic-bezier(.2,.7,.2,1), transform .3s cubic-bezier(.2,.7,.2,1), visibility .3s;
+}
+.menu>li.open .mega{opacity:1; visibility:visible; pointer-events:auto; transform:translateX(-50%) translateY(0);}
+.mega.right{left:auto; right:0; transform:translateY(8px); width:400px;}
+.menu>li.open .mega.right{transform:translateY(0);}
+
+.mega-item{
+  display:flex; align-items:flex-start; gap:14px; padding:14px; border-radius:14px;
+  transition:background .25s ease, transform .25s ease;
+}
+.mega-item:hover{background:rgba(232,90,43,0.07); transform:translateX(3px);}
+.mega-item .ic{
+  width:42px; height:42px; border-radius:12px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, rgba(232,90,43,0.14), rgba(214,160,60,0.14));
+  color:var(--orange);
+}
+.mega-item .ic .icon{width:20px; height:20px;}
+.mega-item h4{font-family:var(--ff-display); font-size:14.5px; font-weight:800; color:var(--navy); margin-bottom:3px;}
+.mega-item p{font-size:12.5px; color:var(--slate); line-height:1.45;}
+
+/* Mobile nav panel */
+@media (max-width: 980px){
+  .burger{display:block;}
+  .menu{
+    position:fixed; inset:0; top:0; right:-100%;
+    width:min(88vw, 380px); height:100vh; left:auto;
+    background:var(--navy); flex-direction:column; align-items:stretch;
+    padding:110px 26px 40px; gap:2px; overflow-y:auto;
+    transition:right .45s cubic-bezier(.2,.8,.2,1);
+    box-shadow:-30px 0 60px rgba(0,0,0,0.3);
+  }
+  .menu.open{right:0;}
+  .menu>li>a, .menu>li>button.nav-link{color:#fff; width:100%; justify-content:space-between; padding:16px 10px; border-bottom:1px solid rgba(255,255,255,0.1); border-radius:0;}
+  .menu>li>a:hover, .menu>li>button.nav-link:hover{background:rgba(255,255,255,0.06); color:var(--orange-2);}
+  .mega, .mega.right{
+    position:static; width:100%; transform:none !important; grid-template-columns:1fr;
+    background:rgba(255,255,255,0.06); backdrop-filter:none; box-shadow:none; border:none;
+    max-height:0; overflow:hidden; padding:0; opacity:1; visibility:visible; pointer-events:auto; margin-top:0;
+    transition:max-height .4s ease, padding .4s ease;
+  }
+  .menu>li.open .mega{max-height:600px; padding:10px; margin-top:6px;}
+  .mega-item h4, .mega-item p{color:#fff;}
+  .mega-item p{color:rgba(255,255,255,0.65);}
+  .nav-cta{display:none;}
+}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:100vh; display:flex; align-items:center; position:relative;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(214,160,60,0.20), transparent 45%),
+    radial-gradient(circle at 8% 92%, rgba(232,90,43,0.16), transparent 40%),
+    linear-gradient(180deg, #211D53 0%, #171338 100%);
+  overflow:hidden;
+  padding:150px 0 90px;
+}
+.hero-peaks{
+  position:absolute; inset:auto 0 0 0; height:46%;
+  background:
+    linear-gradient(180deg, transparent, rgba(23,19,56,0.6) 70%, #171338 100%);
+  z-index:1;
+}
+.hero-svg{position:absolute; bottom:-2px; left:0; width:100%; height:auto; z-index:0; opacity:.9;}
+.hero-grid{
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size:64px 64px; z-index:0;
+  mask-image:radial-gradient(ellipse at 60% 30%, black 10%, transparent 68%);
+}
+.hero-inner{position:relative; z-index:3; display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--ff-util); font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold); background:rgba(214,160,60,0.12); border:1px solid rgba(214,160,60,0.35);
+  padding:9px 18px; border-radius:100px; margin-bottom:26px;
+}
+.eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--orange); box-shadow:0 0 0 4px rgba(232,90,43,0.25); animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(232,90,43,0.25);} 50%{box-shadow:0 0 0 8px rgba(232,90,43,0.05);}}
+
+.hero h1{
+  font-family:var(--ff-display); font-weight:900; color:#fff;
+  font-size:clamp(38px, 5vw, 64px); line-height:1.05; letter-spacing:-0.02em;
+  margin-bottom:24px;
+}
+.hero h1 span{
+  background:linear-gradient(100deg, var(--orange-2), var(--gold));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p.lead{
+  font-size:17.5px; color:rgba(255,255,255,0.72); max-width:520px; margin-bottom:38px;
+}
+.hero-actions{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:56px;}
+.btn{
+  font-family:var(--ff-display); font-weight:800; font-size:14.5px; letter-spacing:.01em;
+  padding:16px 30px; border-radius:100px; display:inline-flex; align-items:center; gap:10px;
+  transition:transform .3s cubic-bezier(.2,.8,.3,1.2), box-shadow .3s ease, filter .3s ease, background .3s ease, color .3s ease;
+}
+.btn-primary{
+  color:#fff; background:linear-gradient(135deg, var(--orange), var(--orange-2));
+  box-shadow:0 14px 30px -10px rgba(232,90,43,0.6);
+}
+.btn-primary:hover{transform:translateY(-3px); box-shadow:0 20px 36px -8px rgba(232,90,43,0.7); filter:brightness(1.04);}
+.btn-ghost{
+  color:#fff; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.25);
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.16); transform:translateY(-3px);}
+.btn-dark{color:#fff; background:var(--navy); box-shadow:0 14px 26px -12px rgba(33,29,83,0.5);}
+.btn-dark:hover{transform:translateY(-3px); background:var(--navy-2);}
+.btn-outline{color:var(--navy); background:transparent; border:1.6px solid var(--line);}
+.btn-outline:hover{border-color:var(--orange); color:var(--orange); transform:translateY(-3px);}
+
+.hero-strip{display:flex; gap:38px; flex-wrap:wrap;}
+.hero-strip .m{font-family:var(--ff-util); font-weight:700; font-size:26px; color:#fff;}
+.hero-strip .l{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-top:2px;}
+
+/* Hero visual - floating stack */
+.hero-visual{position:relative; height:520px;}
+.orbit-card{
+  position:absolute; background:rgba(255,255,255,0.08); backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.18); border-radius:20px; padding:20px 22px;
+  box-shadow:0 25px 50px -20px rgba(0,0,0,0.5);
+  display:flex; align-items:center; gap:14px; color:#fff;
+  animation:float 6s ease-in-out infinite;
+}
+.orbit-card .ic{width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,var(--orange),var(--gold)); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.orbit-card h5{font-family:var(--ff-display); font-size:14px; font-weight:800;}
+.orbit-card p{font-size:11.5px; color:rgba(255,255,255,0.6);}
+.c1{top:6%; left:2%; animation-delay:0s;}
+.c2{top:42%; right:0%; animation-delay:1.4s;}
+.c3{bottom:6%; left:14%; animation-delay:2.8s;}
+@keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-16px);}}
+
+.hero-core{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:280px; height:280px; border-radius:50%;
+  background:conic-gradient(from 0deg, rgba(232,90,43,0.25), rgba(214,160,60,0.25), rgba(232,90,43,0.25));
+  filter:blur(2px);
+  animation:spin 18s linear infinite;
+}
+.hero-core::after{
+  content:''; position:absolute; inset:14px; border-radius:50%;
+  background:var(--navy); border:1px solid rgba(255,255,255,0.12);
+}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.hero-mark{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; width:120px; opacity:.95;}
+
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{height:340px; margin-top:20px;}
+  .orbit-card{display:none;}
+  .hero-core{width:200px;height:200px;}
+}
+
+/* ================= SECTION HEADERS ================= */
+.sec-pad{padding:120px 0;}
+.sec-head{max-width:640px; margin-bottom:64px;}
+.sec-eyebrow{
+  font-family:var(--ff-util); font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--orange); font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:10px;
+}
+.sec-eyebrow::before{content:''; width:28px; height:2px; background:var(--orange); display:inline-block;}
+.sec-head h2{
+  font-family:var(--ff-display); font-weight:900; font-size:clamp(30px,3.6vw,46px);
+  color:var(--navy); letter-spacing:-0.02em; line-height:1.1; margin-bottom:18px;
+}
+.sec-head p{font-size:16px; color:var(--slate); max-width:560px;}
+.center{margin-left:auto; margin-right:auto; text-align:center;}
+
+/* ================= STATS BAR ================= */
+.stats{
+  background:var(--navy); position:relative; overflow:hidden;
+  padding:64px 0;
+}
+.stats::before{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(120deg, rgba(232,90,43,0.12), transparent 50%);
+}
+.stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; position:relative; z-index:1;}
+.stat{text-align:center; border-right:1px solid rgba(255,255,255,0.1); padding:0 10px;}
+.stat:last-child{border-right:none;}
+.stat .num{
+  font-family:var(--ff-util); font-weight:700; font-size:clamp(30px,3.6vw,46px); color:#fff;
+  display:flex; align-items:center; justify-content:center; gap:4px;
+}
+.stat .num .suf{color:var(--orange-2);}
+.stat .lbl{font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-top:8px;}
+@media (max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr); row-gap:36px;} .stat{border-right:none; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:24px;} .stat:nth-child(2n){border-right:none;}}
+
+/* ================= ABOUT ================= */
+.about{background:var(--white);}
+.about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center; margin-bottom:90px;}
+.about-visual{position:relative; aspect-ratio:1/1.05; border-radius:28px; overflow:hidden;
+  background:linear-gradient(145deg, var(--navy), #3a3480);
+  box-shadow:var(--shadow);
+}
+.about-visual .layer{position:absolute; left:0; right:0; height:20%; }
+.about-visual .layer:nth-child(1){bottom:0; background:linear-gradient(90deg,#8a4c22,#a9662f);}
+.about-visual .layer:nth-child(2){bottom:20%; background:linear-gradient(90deg,#b8763b,#d29456);}
+.about-visual .layer:nth-child(3){bottom:40%; background:linear-gradient(90deg,#8f8f9c,#c3c3cc);}
+.about-visual .layer:nth-child(4){bottom:60%; background:linear-gradient(90deg,#c79a4a,var(--gold));}
+.about-visual .peak{
+  position:absolute; top:12%; left:50%; transform:translateX(-50%);
+  width:0; height:0; border-left:70px solid transparent; border-right:70px solid transparent; border-bottom:90px solid var(--orange);
+  filter:drop-shadow(0 12px 20px rgba(232,90,43,0.4));
+}
+.about-visual .badge{
+  position:absolute; bottom:24px; left:24px; right:24px;
+  background:rgba(255,255,255,0.92); backdrop-filter:blur(10px); border-radius:16px; padding:18px 20px;
+  display:flex; align-items:center; gap:14px; box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+.about-visual .badge .ic{width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,var(--orange),var(--gold)); display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0;}
+.about-visual .badge h5{font-family:var(--ff-display); font-weight:800; font-size:14px; color:var(--navy);}
+.about-visual .badge p{font-size:12px; color:var(--slate);}
+
+.about-text .sec-eyebrow{margin-bottom:14px;}
+.about-text h2{font-family:var(--ff-display); font-weight:900; font-size:clamp(28px,3.2vw,40px); color:var(--navy); letter-spacing:-0.02em; margin-bottom:20px;}
+.about-text p{color:var(--slate); font-size:16px; margin-bottom:16px;}
+.about-list{margin-top:26px; display:grid; gap:14px;}
+.about-list li{display:flex; align-items:flex-start; gap:12px; font-size:14.5px; color:var(--navy); font-weight:600;}
+.about-list .chk{width:24px; height:24px; border-radius:50%; background:rgba(232,90,43,0.12); color:var(--orange); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;}
+.about-list .chk .icon{width:13px; height:13px;}
+
+/* Process timeline */
+.process{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;}
+.process::before{
+  content:''; position:absolute; top:34px; left:8%; right:8%; height:2px;
+  background:repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px);
+}
+.pstep{padding:0 18px; text-align:center; position:relative;}
+.pstep .n{
+  width:68px; height:68px; margin:0 auto 22px; border-radius:50%;
+  background:linear-gradient(135deg, var(--navy), var(--navy-2)); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--ff-util); font-weight:700; font-size:14px;
+  position:relative; z-index:1; box-shadow:0 12px 24px -8px rgba(33,29,83,0.4);
+  transition:transform .4s cubic-bezier(.2,.8,.3,1.2), background .4s ease;
+}
+.pstep:hover .n{transform:scale(1.1) rotate(-6deg); background:linear-gradient(135deg,var(--orange),var(--orange-2));}
+.pstep h4{font-family:var(--ff-display); font-weight:800; font-size:15.5px; color:var(--navy); margin-bottom:8px;}
+.pstep p{font-size:13px; color:var(--slate);}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;} .process{grid-template-columns:1fr 1fr; row-gap:44px;} .process::before{display:none;}}
+
+/* ================= PRODUCTS ================= */
+.products{background:var(--paper);}
+.pgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.pcard{
+  background:var(--white); border-radius:22px; padding:34px 28px; position:relative; overflow:hidden;
+  border:1px solid var(--line);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .45s ease;
+  clip-path:polygon(0 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+.pcard::before{
+  content:''; position:absolute; top:-40%; right:-40%; width:70%; height:70%; border-radius:50%;
+  background:radial-gradient(circle, rgba(232,90,43,0.10), transparent 70%);
+  transition:transform .5s ease;
+}
+.pcard:hover{transform:translateY(-10px); box-shadow:0 30px 60px -22px rgba(33,29,83,0.28); border-color:transparent;}
+.pcard:hover::before{transform:scale(1.4);}
+.pcard .ic{
+  width:56px; height:56px; border-radius:16px; margin-bottom:22px;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, rgba(232,90,43,0.14), rgba(214,160,60,0.14)); color:var(--orange);
+  transition:background .4s ease, color .4s ease, transform .4s ease;
+}
+.pcard:hover .ic{background:linear-gradient(135deg,var(--orange),var(--orange-2)); color:#fff; transform:rotate(-8deg) scale(1.06);}
+.pcard .ic .icon{width:26px; height:26px;}
+.pcard h3{font-family:var(--ff-display); font-weight:800; font-size:18.5px; color:var(--navy); margin-bottom:10px;}
+.pcard p{font-size:13.8px; color:var(--slate); margin-bottom:18px;}
+.pcard .tag{
+  display:inline-flex; align-items:center; gap:6px; font-family:var(--ff-util); font-size:11.5px; font-weight:600;
+  letter-spacing:.03em; color:var(--gold); text-transform:uppercase;
+}
+@media (max-width:980px){.pgrid{grid-template-columns:1fr 1fr;}}
+@media (max-width:620px){.pgrid{grid-template-columns:1fr;}}
+
+/* ================= LOGISTICS ================= */
+.logistics{
+  background:linear-gradient(180deg, #171338, var(--navy) 40%, #171338);
+  position:relative; overflow:hidden;
+}
+.logistics .sec-eyebrow{color:var(--gold);}
+.logistics .sec-head h2{color:#fff;}
+.logistics .sec-head p{color:rgba(255,255,255,0.65);}
+
+.map-wrap{
+  position:relative; border-radius:26px; overflow:hidden; margin-bottom:70px;
+  background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1);
+  padding:20px;
+}
+.map-wrap svg{width:100%; height:auto; display:block;}
+.route{fill:none; stroke:var(--orange-2); stroke-width:1.6; stroke-dasharray:6 8; opacity:.85; animation:dash 3.2s linear infinite;}
+.route.alt{stroke:var(--gold); animation-duration:4.2s;}
+.route.alt2{stroke:#7de0c9; animation-duration:5s;}
+@keyframes dash{to{stroke-dashoffset:-140;}}
+.dot-port{fill:var(--orange-2); filter:drop-shadow(0 0 6px rgba(255,122,61,0.8));}
+.dot-port.g{fill:var(--gold); filter:drop-shadow(0 0 6px rgba(214,160,60,0.8));}
+.pulse-ring{fill:none; stroke:var(--orange-2); stroke-width:1.2; opacity:.6; animation:ring 2.6s ease-out infinite;}
+@keyframes ring{0%{r:4; opacity:.7;} 100%{r:14; opacity:0;}}
+.land{fill:rgba(255,255,255,0.055);}
+
+.lgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.lcard{
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:22px; padding:34px 30px;
+  backdrop-filter:blur(10px);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1), background .4s ease, border-color .4s ease;
+}
+.lcard:hover{transform:translateY(-8px); background:rgba(255,255,255,0.09); border-color:rgba(232,90,43,0.4);}
+.lcard .ic{width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg,var(--orange),var(--gold)); display:flex; align-items:center; justify-content:center; color:#fff; margin-bottom:20px;}
+.lcard .ic .icon{width:24px; height:24px;}
+.lcard h3{font-family:var(--ff-display); font-weight:800; font-size:19px; color:#fff; margin-bottom:10px;}
+.lcard p{font-size:13.8px; color:rgba(255,255,255,0.62); margin-bottom:18px;}
+.lcard a.more{font-family:var(--ff-display); font-size:13px; font-weight:700; color:var(--orange-2); display:inline-flex; align-items:center; gap:6px;}
+.lcard a.more .icon{width:14px; height:14px; transition:transform .3s ease;}
+.lcard a.more:hover .icon{transform:translateX(4px);}
+@media (max-width:900px){.lgrid{grid-template-columns:1fr;}}
+
+/* ================= EXPORT / IMPORT / LOCAL detail sections ================= */
+.flow-sec{background:var(--white);}
+.flow-sec.alt{background:var(--paper);}
+.flow-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;}
+.flow-grid.rev .fv{order:2;}
+.flow-grid.rev .ft{order:1;}
+.ft h2{font-family:var(--ff-display); font-weight:900; font-size:clamp(28px,3.2vw,40px); color:var(--navy); letter-spacing:-.02em; margin-bottom:18px;}
+.ft p{color:var(--slate); font-size:16px; margin-bottom:24px;}
+.feat-list{display:grid; gap:16px;}
+.feat-list li{display:flex; gap:14px; align-items:flex-start;}
+.feat-list .ic{width:38px; height:38px; border-radius:11px; background:rgba(232,90,43,0.1); color:var(--orange); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.feat-list .ic .icon{width:18px; height:18px;}
+.feat-list h5{font-family:var(--ff-display); font-weight:800; font-size:14.5px; color:var(--navy); margin-bottom:3px;}
+.feat-list p{font-size:13px; color:var(--slate); margin-bottom:0;}
+
+.fv{
+  aspect-ratio:4/3.4; border-radius:26px; position:relative; overflow:hidden;
+  background:linear-gradient(150deg, var(--navy), #3d3688);
+  display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow);
+}
+.fv .icon{width:120px; height:120px; color:rgba(255,255,255,0.9); stroke-width:1.1;}
+.fv::after{content:''; position:absolute; inset:0; background:radial-gradient(circle at 70% 20%, rgba(232,90,43,0.35), transparent 55%);}
+.fv .chip{
+  position:absolute; bottom:22px; left:22px; right:22px; z-index:2;
+  background:rgba(255,255,255,0.12); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.2);
+  border-radius:14px; padding:14px 18px; color:#fff; display:flex; justify-content:space-between; font-family:var(--ff-util); font-size:12px;
+}
+@media (max-width:900px){.flow-grid, .flow-grid.rev{grid-template-columns:1fr;} .flow-grid.rev .fv, .flow-grid.rev .ft{order:0;}}
+
+/* ================= TESTIMONIAL / CTA BAND ================= */
+.cta-band{
+  background:linear-gradient(120deg, var(--orange), #d24e22);
+  padding:80px 0; position:relative; overflow:hidden;
+}
+.cta-band::before{content:''; position:absolute; top:-60%; right:-10%; width:60%; height:220%; background:rgba(255,255,255,0.08); transform:rotate(18deg);}
+.cta-inner{display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; position:relative; z-index:1;}
+.cta-inner h2{font-family:var(--ff-display); font-weight:900; color:#fff; font-size:clamp(24px,3vw,36px); max-width:560px; letter-spacing:-.02em;}
+.cta-inner p{color:rgba(255,255,255,0.85); margin-top:10px; max-width:520px;}
+
+/* ================= CONTACT ================= */
+.contact{background:var(--paper);}
+.contact-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px;}
+.cinfo-card{
+  background:var(--navy); border-radius:24px; padding:44px 36px; color:#fff; position:relative; overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.cinfo-card::before{content:''; position:absolute; bottom:-30%; left:-20%; width:70%; height:70%; background:radial-gradient(circle, rgba(232,90,43,0.25), transparent 65%);}
+.cinfo-card h3{font-family:var(--ff-display); font-weight:800; font-size:22px; margin-bottom:10px; position:relative;}
+.cinfo-card>p{color:rgba(255,255,255,0.65); font-size:14px; margin-bottom:30px; position:relative;}
+.cinfo-row{display:flex; gap:16px; align-items:flex-start; margin-bottom:24px; position:relative;}
+.cinfo-row .ic{width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.cinfo-row .ic .icon{width:19px; height:19px; color:var(--orange-2);}
+.cinfo-row h5{font-family:var(--ff-display); font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-bottom:4px;}
+.cinfo-row p{font-size:14.5px; font-weight:600;}
+.social-row{display:flex; gap:10px; margin-top:30px; position:relative;}
+.social-row a{width:40px; height:40px; border-radius:10px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; transition:background .3s ease, transform .3s ease;}
+.social-row a:hover{background:var(--orange); transform:translateY(-3px);}
+.social-row .icon{width:17px; height:17px;}
+
+.form-card{background:var(--white); border-radius:24px; padding:44px; box-shadow:var(--shadow); border:1px solid var(--line);}
+.form-row{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px;}
+.field{display:flex; flex-direction:column; gap:8px;}
+.field.full{grid-column:1/-1;}
+.field label{font-family:var(--ff-display); font-size:12.5px; font-weight:700; color:var(--navy); letter-spacing:.02em;}
+.field input, .field select, .field textarea{
+  border:1.6px solid var(--line); border-radius:12px; padding:13px 16px; font-family:var(--ff-body); font-size:14px; color:var(--ink);
+  background:var(--paper); transition:border-color .3s ease, box-shadow .3s ease;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; border-color:var(--orange); box-shadow:0 0 0 4px rgba(232,90,43,0.12); background:#fff;
+}
+.field textarea{resize:vertical; min-height:110px;}
+.submit-btn{width:100%; justify-content:center; margin-top:6px;}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;} .form-row{grid-template-columns:1fr;}}
+
+/* ================= FOOTER ================= */
+.footer{background:#14112E; color:rgba(255,255,255,0.7); padding:80px 0 0;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:50px; padding-bottom:60px; border-bottom:1px solid rgba(255,255,255,0.08);}
+.footer-brand img{height:50px; margin-bottom:18px; filter:brightness(1.15);}
+.footer-brand p{font-size:13.8px; line-height:1.7; max-width:280px; color:rgba(255,255,255,0.5);}
+.footer h5{font-family:var(--ff-display); font-size:13.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#fff; margin-bottom:22px;}
+.footer ul{display:grid; gap:13px;}
+.footer ul a{font-size:14px; color:rgba(255,255,255,0.55); transition:color .25s ease, padding-left .25s ease;}
+.footer ul a:hover{color:var(--orange-2); padding-left:4px;}
+.footer .fcontact li{display:flex; gap:10px; font-size:13.8px; align-items:flex-start;}
+.footer .fcontact .icon{width:16px; height:16px; color:var(--orange-2); margin-top:2px; flex-shrink:0;}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; padding:26px 0; flex-wrap:wrap; gap:12px; font-size:12.8px; color:rgba(255,255,255,0.4);}
+.footer-bottom .flinks{display:flex; gap:22px;}
+.footer-bottom a:hover{color:#fff;}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr; row-gap:40px;}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+
+/* back to top */
+.top-btn{
+  position:fixed; bottom:28px; right:28px; width:50px; height:50px; border-radius:50%; z-index:900;
+  background:linear-gradient(135deg,var(--orange),var(--orange-2)); color:#fff; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 14px 30px -10px rgba(232,90,43,0.6); opacity:0; visibility:hidden; transform:translateY(10px);
+  transition:opacity .3s ease, transform .3s ease, visibility .3s;
+}
+.top-btn.show{opacity:1; visibility:visible; transform:translateY(0);}
+.top-btn:hover{transform:translateY(-4px) scale(1.06);}
+
+@media (max-width:640px){
+  .sec-pad{padding:80px 0;}
+  .container{padding:0 22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M4 20V10l6 4v-4l6 4V6l4 3v11H4z"/><path d="M8 20v-3"/><path d="M13 20v-3"/></symbol>
+<symbol id="i-container" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M2 12h20M8 6v12M14 6v12"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 18l1.5-6h15L21 18"/><path d="M6 12V6h9l2 6"/><path d="M2 21c1.5 1 3.5 1 5 0s3.5-1 5 0 3.5 1 5 0 3.5-1 5 0"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="7" width="14" height="10"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></symbol>
+<symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5v11H3z"/><path d="M9 20v-6h6v6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 6 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-6-3.8-9S9.5 5.7 12 3z"/></symbol>
+<symbol id="i-port" viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M6 21V9l6-5 6 5v12"/><path d="M12 4v6M9 12h6"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v9l9 5 9-5V8"/><path d="M12 13v9"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4-4 5-4 9a4 4 0 008 0c0-1.5-1-2-1-3.5 2 1 3 3.5 3 5.5a6 6 0 01-12 0c0-5 3-6 6-11z"/></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 20l6-11 4 6 2-3 6 8z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-beaker" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.5 1.5 0 001.3 2.2h13.4A1.5 1.5 0 0020 17L14 9V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.7 19.7 0 01-8.6-3 19.4 19.4 0 01-6-6 19.7 19.7 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .8 3a2 2 0 01-.5 2.1L8 10.3a16 16 0 006 6l1.5-1.4a2 2 0 012.1-.5c1 .4 2 .7 3 .8a2 2 0 011.7 2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4.5a2 2 0 014 0V17M11 12.5V17"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 9h3V6h-3a3 3 0 00-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A7.9 7.9 0 1112 20a7.9 7.9 0 01-4-1.1z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7L2 13a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a4 4 0 000-8H9a4 4 0 010-8h6"/></symbol>
+</defs>
+</svg>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="mainNav">
+  <div class="container nav-inner">
+    <a href="#home" class="brand" aria-label="ASFOUR — Home">
+      <img src="data:image/jpeg;base64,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" alt="ASFOUR For Mining & Refractories logo">
+    </a>
+
+    <nav>
+      <ul class="menu" id="mainMenu">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT US</a></li>
+
+        <li class="has-mega">
+          <button class="nav-link" data-menu="products">PRODUCTS <svg class="icon caret"><use href="#i-chevron"/></svg></button>
+          <div class="mega">
+            <a class="mega-item" href="#products"><span class="ic"><svg class="icon"><use href="#i-flame"/></svg></span><span><h4>Fire Bricks</h4><p>High-alumina &amp; magnesite bricks for kilns and furnaces</p></span></a>
+            <a class="mega-item" href="#products"><span class="ic"><svg class="icon"><use href="#i-beaker"/></svg></span><span><h4>Monolithic Refractories</h4><p>Castables, gunning &amp; ramming mixes</p></span></a>
+            <a class="mega-item" href="#products"><span class="ic"><svg class="icon"><use href="#i-layers"/></svg></span><span><h4>Insulating Materials</h4><p>Ceramic fibre boards, blankets &amp; modules</p></span></a>
+            <a class="mega-item" href="#products"><span class="ic"><svg class="icon"><use href="#i-mountain"/></svg></span><span><h4>Raw Minerals</h4><p>Bauxite, magnesite, kaolin &amp; chamotte</p></span></a>
+            <a class="mega-item" href="#products"><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><h4>Kiln Furniture</h4><p>Saggars, kiln shelves &amp; support beams</p></span></a>
+            <a class="mega-item" href="#products"><span class="ic"><svg class="icon"><use href="#i-scale"/></svg></span><span><h4>Mortars &amp; Coatings</h4><p>Refractory jointing &amp; protective coatings</p></span></a>
+          </div>
+        </li>
+
+        <li class="has-mega">
+          <button class="nav-link" data-menu="logistics">LOGISTICS <svg class="icon caret"><use href="#i-chevron"/></svg></button>
+          <div class="mega right">
+            <a class="mega-item" href="#export"><span class="ic"><svg class="icon"><use href="#i-ship"/></svg></span><span><h4>Export</h4><p>Global sea &amp; land freight to 30+ countries</p></span></a>
+            <a class="mega-item" href="#import"><span class="ic"><svg class="icon"><use href="#i-container"/></svg></span><span><h4>Import</h4><p>Sourcing &amp; customs clearance of raw materials</p></span></a>
+            <a class="mega-item" href="#local"><span class="ic"><svg class="icon"><use href="#i-truck"/></svg></span><span><h4>Local Logistics</h4><p>Nationwide warehousing &amp; distribution</p></span></a>
+          </div>
+        </li>
+
+        <li><a href="#export">EXPORT</a></li>
+        <li><a href="#import">IMPORT</a></li>
+        <li><a href="#local">LOCAL</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+    <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow reveal in"><span class="dot"></span> Mining &amp; Refractory Engineering Since 1998</div>
+      <h1 class="reveal in">Built From the <span>Ground Up.</span><br>Engineered to Endure Extreme Heat.</h1>
+      <p class="lead reveal in">ASFOUR mines, manufactures and delivers refractory materials and industrial minerals that keep steel, cement and glass furnaces running — from our quarries to your plant, anywhere in the world.</p>
+      <div class="hero-actions reveal in">
+        <a href="#products" class="btn btn-primary"><svg class="icon" style="width:17px;height:17px;color:#fff"><use href="#i-flame"/></svg> Explore Products</a>
+        <a href="#contact" class="btn btn-ghost"><svg class="icon" style="width:17px;height:17px;color:#fff"><use href="#i-arrow"/></svg> Request a Quote</a>
+      </div>
+      <div class="hero-strip reveal in">
+        <div><div class="m">27<span class="suf">+</span></div><div class="l">Years in Industry</div></div>
+        <div><div class="m">30<span class="suf">+</span></div><div class="l">Countries Served</div></div>
+        <div><div class="m">120K<span class="suf">+</span></div><div class="l">Tons Shipped / Yr</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-core"></div>
+      <img class="hero-mark" src="data:image/jpeg;base64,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" alt="">
+      <div class="orbit-card c1"><span class="ic"><svg class="icon" style="color:#fff"><use href="#i-factory"/></svg></span><span><h5>Own Manufacturing</h5><p>3 production plants</p></span></div>
+      <div class="orbit-card c2"><span class="ic"><svg class="icon" style="color:#fff"><use href="#i-ship"/></svg></span><span><h5>Global Export</h5><p>Sokhna &amp; Alexandria ports</p></span></div>
+      <div class="orbit-card c3"><span class="ic"><svg class="icon" style="color:#fff"><use href="#i-shield"/></svg></span><span><h5>Quality Certified</h5><p>ISO 9001:2015</p></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><div class="num"><span class="count" data-target="27">0</span><span class="suf">+</span></div><div class="lbl">Years of Expertise</div></div>
+    <div class="stat"><div class="num"><span class="count" data-target="30">0</span><span class="suf">+</span></div><div class="lbl">Export Destinations</div></div>
+    <div class="stat"><div class="num"><span class="count" data-target="120">0</span><span class="suf">K</span></div><div class="lbl">Tons Produced / Year</div></div>
+    <div class="stat"><div class="num"><span class="count" data-target="450">0</span><span class="suf">+</span></div><div class="lbl">Active Clients</div></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about sec-pad" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal-scale">
+        <div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div>
+        <div class="peak"></div>
+        <div class="badge">
+          <span class="ic"><svg class="icon" style="color:#fff"><use href="#i-shield"/></svg></span>
+          <span><h5>ISO 9001:2015 Certified</h5><p>Quality managed from quarry to client</p></span>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="sec-eyebrow reveal">Who We Are</div>
+        <h2 class="reveal">A Vertically Integrated Mining &amp; Refractory House</h2>
+        <p class="reveal">ASFOUR For Mining &amp; Refractories controls every stage of the value chain — from our own mineral concessions to advanced refractory manufacturing and worldwide logistics — so industrial clients get consistent quality at industrial scale.</p>
+        <p class="reveal">We supply the steel, cement, glass, ceramics and petrochemical industries with fire bricks, monolithics, insulation and raw minerals engineered to perform at extreme temperatures.</p>
+        <ul class="about-list">
+          <li class="reveal"><span class="chk"><svg class="icon"><use href="#i-check"/></svg></span>Own quarries &amp; processing plants across Egypt</li>
+          <li class="reveal"><span class="chk"><svg class="icon"><use href="#i-check"/></svg></span>In-house laboratory &amp; quality control</li>
+          <li class="reveal"><span class="chk"><svg class="icon"><use href="#i-check"/></svg></span>Dedicated export &amp; customs clearance team</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="process">
+      <div class="pstep reveal"><div class="n">01</div><h4>Mining</h4><p>Extraction of bauxite, magnesite &amp; kaolin from our concessions</p></div>
+      <div class="pstep reveal"><div class="n">02</div><h4>Processing</h4><p>Crushing, sizing &amp; beneficiation to spec</p></div>
+      <div class="pstep reveal"><div class="n">03</div><h4>Manufacturing</h4><p>Firing &amp; forming of refractory shapes and monolithics</p></div>
+      <div class="pstep reveal"><div class="n">04</div><h4>Global Delivery</h4><p>Packing, containerization &amp; door-to-door logistics</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products sec-pad" id="products">
+  <div class="container">
+    <div class="sec-head center" style="margin-left:auto;margin-right:auto;">
+      <div class="sec-eyebrow" style="justify-content:center;">What We Produce</div>
+      <h2>Refractories &amp; Minerals for Every Furnace</h2>
+      <p style="margin:0 auto;">Engineered materials that withstand extreme heat, chemical attack and mechanical stress in the world's toughest industrial environments.</p>
+    </div>
+
+    <div class="pgrid stagger">
+      <div class="pcard reveal">
+        <div class="ic"><svg class="icon"><use href="#i-flame"/></svg></div>
+        <h3>Fire Bricks</h3>
+        <p>High-alumina, fireclay &amp; magnesite bricks for kilns, ladles and furnace linings.</p>
+        <span class="tag">Up to 1800°C <svg class="icon" style="width:12px;height:12px"><use href="#i-arrow"/></svg></span>
+      </div>
+      <div class="pcard reveal">
+        <div class="ic"><svg class="icon"><use href="#i-beaker"/></svg></div>
+        <h3>Monolithic Refractories</h3>
+        <p>Castables, gunning &amp; ramming mixes for seamless furnace repair and lining.</p>
+        <span class="tag">Custom Mix <svg class="icon" style="width:12px;height:12px"><use href="#i-arrow"/></svg></span>
+      </div>
+      <div class="pcard reveal">
+        <div class="ic"><svg class="icon"><use href="#i-layers"/></svg></div>
+        <h3>Insulating Materials</h3>
+        <p>Ceramic fibre blankets, boards and modules for thermal efficiency.</p>
+        <span class="tag">Energy Saving <svg class="icon" style="width:12px;height:12px"><use href="#i-arrow"/></svg></span>
+      </div>
+      <div class="pcard reveal">
+        <div class="ic"><svg class="icon"><use href="#i-mountain"/></svg></div>
+        <h3>Raw Minerals</h3>
+        <p>Bauxite, magnesite, kaolin and chamotte mined and processed in-house.</p>
+        <span class="tag">Own Quarries <svg class="icon" style="width:12px;height:12px"><use href="#i-arrow"/></svg></span>
+      </div>
+      <div class="pcard reveal">
+        <div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div>
+        <h3>Kiln Furniture</h3>
+        <p>Saggars, shelves and support beams engineered for repeated firing cycles.</p>
+        <span class="tag">Long Service Life <svg class="icon" style="width:12px;height:12px"><use href="#i-arrow"/></svg></span>
+      </div>
+      <div class="pcard reveal">
+        <div class="ic"><svg class="icon"><use href="#i-scale"/></svg></div>
+        <h3>Mortars &amp; Coatings</h3>
+        <p>Refractory jointing mortars and protective coatings for extended lining life.</p>
+        <span class="tag">High Bond Strength <svg class="icon" style="width:12px;height:12px"><use href="#i-arrow"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGISTICS ============ -->
+<section class="logistics sec-pad" id="logistics">
+  <div class="container">
+    <div class="sec-head center" style="margin-left:auto;margin-right:auto;">
+      <div class="sec-eyebrow" style="justify-content:center;">Global Reach</div>
+      <h2>Logistics That Move With Your Business</h2>
+      <p style="margin:0 auto;">From port to plant, our logistics network keeps export, import and local distribution moving on schedule.</p>
+    </div>
+
+    <div class="map-wrap reveal-scale">
+      <svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg">
+        <path class="land" d="M60 260c30-40 90-60 150-40 40 14 70-10 110-6 50 6 60 46 110 40 55-7 70-50 130-46 60 4 70 42 120 34 45-8 60-38 110-30 40 6 60 34 100 26v70c-220 30-440 30-660 6-70-8-140-24-170-54z"/>
+        <path class="land" d="M480 60c40-20 90-14 120 10 35 28 22 60-10 74-30 13-70 4-92-18-24-24-26-52-18-66z" opacity=".7"/>
+        <path class="land" d="M700 230c60-10 130 6 160 44 20 26 4 56-30 62-46 8-96-10-120-42-16-22-18-50-10-64z" opacity=".7"/>
+
+        <path class="route" d="M180 250 C 320 150, 420 130, 500 190 S 700 240, 830 150"/>
+        <path class="route alt" d="M500 190 C 560 260, 620 300, 720 290 S 860 260, 900 300"/>
+        <path class="route alt2" d="M180 250 C 240 320, 340 340, 430 320 S 600 330, 650 290"/>
+
+        <circle class="dot-port" cx="500" cy="190" r="6"/>
+        <circle class="pulse-ring" cx="500" cy="190" r="6"/>
+        <circle class="dot-port g" cx="830" cy="150" r="5"/>
+        <circle class="pulse-ring" cx="830" cy="150" r="5"/>
+        <circle class="dot-port g" cx="180" cy="250" r="5"/>
+        <circle class="pulse-ring" cx="180" cy="250" r="5"/>
+        <circle class="dot-port" cx="900" cy="300" r="5"/>
+        <circle class="pulse-ring" cx="900" cy="300" r="5"/>
+        <circle class="dot-port" cx="650" cy="290" r="5"/>
+        <circle class="pulse-ring" cx="650" cy="290" r="5"/>
+
+        <text x="500" y="176" fill="#fff" font-size="11" font-family="Space Grotesk, monospace" text-anchor="middle" opacity=".8">EGYPT (HQ)</text>
+      </svg>
+    </div>
+
+    <div class="lgrid stagger">
+      <div class="lcard reveal">
+        <div class="ic"><svg class="icon"><use href="#i-ship"/></svg></div>
+        <h3>Export</h3>
+        <p>Full-container and bulk shipments to steelmakers, cement plants and glass producers worldwide.</p>
+        <a href="#export" class="more">View export services <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="lcard reveal">
+        <div class="ic"><svg class="icon"><use href="#i-container"/></svg></div>
+        <h3>Import</h3>
+        <p>Sourcing of specialty raw materials and equipment with full customs clearance handling.</p>
+        <a href="#import" class="more">View import services <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="lcard reveal">
+        <div class="ic"><svg class="icon"><use href="#i-truck"/></svg></div>
+        <h3>Local Logistics</h3>
+        <p>Warehousing and scheduled delivery across Egypt with our own fleet and partners.</p>
+        <a href="#local" class="more">View local services <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPORT ============ -->
+<section class="flow-sec sec-pad" id="export">
+  <div class="container">
+    <div class="flow-grid">
+      <div class="fv reveal-scale">
+        <svg class="icon"><use href="#i-ship"/></svg>
+        <div class="chip"><span>PORT</span><span>Sokhna / Alexandria</span></div>
+      </div>
+      <div class="ft">
+        <div class="sec-eyebrow reveal">Export</div>
+        <h2 class="reveal">Reliable Refractory Exports, Worldwide</h2>
+        <p class="reveal">We containerize and ship refractory bricks, monolithics and raw minerals from Egyptian ports to clients across Africa, the Middle East, Europe and Asia — backed by full documentation and quality certificates.</p>
+        <ul class="feat-list">
+          <li class="reveal"><span class="ic"><svg class="icon"><use href="#i-globe"/></svg></span><span><h5>30+ Export Markets</h5><p>Active shipping lanes to steel, cement and glass hubs</p></span></li>
+          <li class="reveal"><span class="ic"><svg class="icon"><use href="#i-clipboard"/></svg></span><span><h5>Full Documentation</h5><p>Certificates of origin, quality &amp; phytosanitary papers</p></span></li>
+          <li class="reveal"><span class="ic"><svg class="icon"><use href="#i-container"/></svg></span><span><h5>FCL &amp; Bulk Shipping</h5><p>Flexible container and break-bulk arrangements</p></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPORT ============ -->
+<section class="flow-sec alt sec-pad" id="import">
+  <div class="container">
+    <div class="flow-grid rev">
+      <div class="ft">
+        <div class="sec-eyebrow reveal">Import</div>
+        <h2 class="reveal">Sourcing the Materials You Can't Find Locally</h2>
+        <p class="reveal">Our import desk handles specialty minerals, spare parts and processing equipment — managing customs clearance, inspection and inland delivery so shipments arrive ready to use.</p>
+        <ul class="feat-list">
+          <li class="reveal"><span class="ic"><svg class="icon"><use href="#i-clipboard"/></svg></span><span><h5>Customs Clearance</h5><p>End-to-end handling at Egyptian ports and airports</p></span></li>
+          <li class="reveal"><span class="ic"><svg class="icon"><use href="#i-beaker"/></svg></span><span><h5>Quality Inspection</h5><p>Lab verification on arrival before release</p></span></li>
+          <li class="reveal"><span class="ic"><svg class="icon"><use href="#i-warehouse"/></svg></span><span><h5>Bonded Storage</h5><p>Secure warehousing pending clearance or resale</p></span></li>
+        </ul>
+      </div>
+      <div class="fv reveal-scale">
+        <svg class="icon"><use href="#i-container"/></svg>
+        <div class="chip"><span>CLEARANCE</span><span>Avg. 48 hours</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCAL ============ -->
+<section class="flow-sec sec-pad" id="local">
+  <div class="container">
+    <div class="flow-grid">
+      <div class="fv reveal-scale">
+        <svg class="icon"><use href="#i-truck"/></svg>
+        <div class="chip"><span>FLEET</span><span>Nationwide coverage</span></div>
+      </div>
+      <div class="ft">
+        <div class="sec-eyebrow reveal">Local Logistics</div>
+        <h2 class="reveal">Warehousing &amp; Delivery Across Egypt</h2>
+        <p class="reveal">A network of regional warehouses and a dedicated fleet keep local cement, steel and ceramics plants stocked on a just-in-time schedule, with real-time delivery tracking.</p>
+        <ul class="feat-list">
+          <li class="reveal"><span class="ic"><svg class="icon"><use href="#i-warehouse"/></svg></span><span><h5>Regional Warehouses</h5><p>Strategic storage near major industrial zones</p></span></li>
+          <li class="reveal"><span class="ic"><svg class="icon"><use href="#i-clock"/></svg></span><span><h5>Scheduled Delivery</h5><p>Just-in-time drops to keep production lines running</p></span></li>
+          <li class="reveal"><span class="ic"><svg class="icon"><use href="#i-route"/></svg></span><span><h5>Route Optimization</h5><p>Live tracking across our own delivery fleet</p></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to source refractories that perform under pressure?</h2>
+      <p>Talk to our technical sales team about specifications, lead times and pricing.</p>
+    </div>
+    <a href="#contact" class="btn btn-dark">Request a Quote <svg class="icon" style="width:16px;height:16px;color:#fff"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact sec-pad" id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Get In Touch</div>
+      <h2>Let's Talk About Your Next Shipment</h2>
+      <p>Whether it's a bulk export order or a local delivery, our team responds within one business day.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="cinfo-card reveal">
+        <h3>ASFOUR HQ</h3>
+        <p>For Mining &amp; Refractories</p>
+        <div class="cinfo-row"><span class="ic"><svg class="icon"><use href="#i-pin"/></svg></span><span><h5>Address</h5><p>Industrial Zone, Cairo, Egypt</p></span></div>
+        <div class="cinfo-row"><span class="ic"><svg class="icon"><use href="#i-phone"/></svg></span><span><h5>Phone</h5><p>+20 2 1234 5678</p></span></div>
+        <div class="cinfo-row"><span class="ic"><svg class="icon"><use href="#i-mail"/></svg></span><span><h5>Email</h5><p>info@asfour-mining.com</p></span></div>
+        <div class="cinfo-row"><span class="ic"><svg class="icon"><use href="#i-clock"/></svg></span><span><h5>Hours</h5><p>Sun–Thu, 9:00–17:00</p></span></div>
+        <div class="social-row">
+          <a href="#" aria-label="LinkedIn"><svg class="icon" style="color:#fff"><use href="#i-linkedin"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg class="icon" style="color:#fff"><use href="#i-facebook"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg class="icon" style="color:#fff"><use href="#i-whatsapp"/></svg></a>
+        </div>
+      </div>
+
+      <form class="form-card reveal" onsubmit="event.preventDefault(); this.querySelector('.submit-btn span').textContent='Message Sent ✓'; this.querySelector('.submit-btn').style.background='var(--navy)';">
+        <div class="form-row">
+          <div class="field"><label for="fname">Full Name</label><input id="fname" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="femail">Email</label><input id="femail" type="email" placeholder="you@company.com" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="fcompany">Company</label><input id="fcompany" type="text" placeholder="Company name"></div>
+          <div class="field">
+            <label for="finterest">I'm Interested In</label>
+            <select id="finterest">
+              <option>Fire Bricks</option>
+              <option>Monolithic Refractories</option>
+              <option>Raw Minerals</option>
+              <option>Export Logistics</option>
+              <option>Import Sourcing</option>
+              <option>Local Delivery</option>
+            </select>
+          </div>
+        </div>
+        <div class="field full" style="margin-bottom:24px;">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" placeholder="Tell us about your requirements..." required></textarea>
+        </div>
+        <button class="btn btn-primary submit-btn"><span>Send Message</span> <svg class="icon" style="width:16px;height:16px;color:#fff"><use href="#i-arrow"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="data:image/jpeg;base64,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" alt="ASFOUR logo">
+        <p>Vertically integrated mining and refractory manufacturing, delivering heat-resistant materials to industries worldwide.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#products">Fire Bricks</a></li>
+          <li><a href="#products">Monolithic Refractories</a></li>
+          <li><a href="#products">Insulating Materials</a></li>
+          <li><a href="#products">Raw Minerals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Logistics</h5>
+        <ul class="fcontact">
+          <li><svg class="icon"><use href="#i-ship"/></svg> Export Shipping</li>
+          <li><svg class="icon"><use href="#i-container"/></svg> Import &amp; Clearance</li>
+          <li><svg class="icon"><use href="#i-truck"/></svg> Local Distribution</li>
+          <li><svg class="icon"><use href="#i-pin"/></svg> Industrial Zone, Cairo, Egypt</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ASFOUR For Mining &amp; Refractories. All rights reserved.</span>
+      <div class="flinks">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">
+  <svg class="icon" style="color:#fff; transform:rotate(-90deg)"><use href="#i-arrow"/></svg>
+</button>
+
+<script>
+// Sticky nav background
+const nav = document.getElementById('mainNav');
+const topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 40);
+  topBtn.classList.toggle('show', y > 600);
+});
+topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// Mobile menu
+const burger = document.getElementById('burger');
+const menu = document.getElementById('mainMenu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('active');
+  menu.classList.toggle('open');
+});
+menu.querySelectorAll('a:not([data-menu])').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('active'); menu.classList.remove('open');
+}));
+
+// Mega menu (desktop hover, mobile tap)
+document.querySelectorAll('.has-mega').forEach(li => {
+  const btn = li.querySelector('.nav-link');
+  let hoverTimeout;
+  const isDesktop = () => window.innerWidth > 980;
+
+  li.addEventListener('mouseenter', () => { if(isDesktop()){ clearTimeout(hoverTimeout); document.querySelectorAll('.has-mega').forEach(o=>o!==li && o.classList.remove('open')); li.classList.add('open'); } });
+  li.addEventListener('mouseleave', () => { if(isDesktop()){ hoverTimeout = setTimeout(()=>li.classList.remove('open'), 150); } });
+
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if(!isDesktop()){
+      const wasOpen = li.classList.contains('open');
+      document.querySelectorAll('.has-mega').forEach(o => o.classList.remove('open'));
+      li.classList.toggle('open', !wasOpen);
+    }
+  });
+});
+document.addEventListener('click', (e) => {
+  if(!e.target.closest('.has-mega') && window.innerWidth > 980){
+    document.querySelectorAll('.has-mega').forEach(o => o.classList.remove('open'));
+  }
+});
+
+// Scroll reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); } });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal, .reveal-scale').forEach(el => io.observe(el));
+
+// Animated counters
+const counters = document.querySelectorAll('.count');
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1600;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min((now-start)/duration, 1);
+        const eased = 1 - Math.pow(1-p, 3);
+        el.textContent = Math.round(eased * target);
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    }
+  });
+}, {threshold:0.5});
+counters.forEach(el => counterIO.observe(el));
+</script>
+</body>
+</html>
